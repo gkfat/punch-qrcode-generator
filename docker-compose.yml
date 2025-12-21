@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  punch-qrcode-generator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        # 將 .env 檔案中的變數傳入建構階段
+        - VITE_APP_NAME=${VITE_APP_NAME}
+        - VITE_APP_VERSION=${VITE_APP_VERSION}
+        - VITE_QR_CODE_SIZE=${VITE_QR_CODE_SIZE}
+        - VITE_QR_CODE_ERROR_CORRECTION_LEVEL=${VITE_QR_CODE_ERROR_CORRECTION_LEVEL}
+        - VITE_PUNCH_TIMEOUT=${VITE_PUNCH_TIMEOUT}
+        - VITE_OTP_SECRET=${VITE_OTP_SECRET}
+        - VITE_LINE_LIFF_URL=${VITE_LINE_LIFF_URL}
+    ports:
+      - "8080:80"
+    container_name: punch-qrcode-generator
+    restart: unless-stopped
+    environment:
+      # 執行時環境變數（如果需要）
+      - NGINX_HOST=localhost
+      - NGINX_PORT=80
+    # 從 .env 檔案載入環境變數
+    env_file:
+      - .env
