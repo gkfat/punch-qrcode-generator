@@ -125,7 +125,7 @@ const calculateTimeRemaining = (): void => {
 const refreshTimeNow = () => {
     const d = new Date();
 
-    const yyyy = d.getFullYear() + 1;
+    const yyyy = d.getFullYear();
     const MM = d.getMonth() + 1;
     const dd = d.getDate();
     const HH = d.getHours();
